@@ -1319,6 +1319,11 @@ textarea {
   color: var(--color-text-muted);
 }
 
+.project-card__note {
+  font-size: var(--fs-xs);
+  color: var(--color-text-subtle);
+}
+
 .project-card__actions {
   display: flex;
   flex-wrap: wrap;

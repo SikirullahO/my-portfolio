@@ -30,14 +30,15 @@
 
   const PROJECTS = [
     {
-      title: 'PDF Chat with RAG',
+      title: 'Grounded: Document Q&A with RAG',
       description:
-        'A document question-answering app that retrieves relevant passages from uploaded PDFs and generates answers grounded in that content.',
-      tags: ['Python', 'FastAPI', 'OpenAI API', 'RAG'],
-      categories: ['ai'],
-      status: 'planned',
-      repoUrl: '',
-      demoUrl: '',
+        'A deployed chat app that answers questions about uploaded PDFs and Word files, citing the exact passage behind every answer. It includes streaming answers, conversation memory, moderation, PII redaction and spend caps. Evaluated on 65 questions: retrieval Recall@5 0.918 and answer correctness 0.969.',
+      tags: ['Python', 'FastAPI', 'React', 'PostgreSQL + pgvector', 'OpenAI API', 'RAG'],
+      categories: ['ai', 'web'],
+      status: 'completed',
+      repoUrl: 'https://github.com/SikirullahO/grounded-rag',
+      demoUrl: 'https://grounded-rag-l3t2.onrender.com',
+      note: 'Runs on free hosting, so the first visit can take up to a minute to wake up.',
       visual: 'document',
     },
     {
@@ -69,8 +70,8 @@
       tags: ['HTML', 'CSS', 'JavaScript'],
       categories: ['web'],
       status: 'in-progress',
-      repoUrl: '',
-      demoUrl: '',
+      repoUrl: 'https://github.com/SikirullahO/my-portfolio',
+      demoUrl: 'https://sikirullaho.github.io/my-portfolio/',
       visual: 'layout',
     },
   ];
@@ -499,7 +500,11 @@
       technologyList.append(createElementWith('li', 'tag', technologyName));
     });
 
-    cardBody.append(cardMeta, cardTitle, cardDescription, technologyList, createProjectActions(project));
+    cardBody.append(cardMeta, cardTitle, cardDescription, technologyList);
+    if (project.note) {
+      cardBody.append(createElementWith('p', 'project-card__note', project.note));
+    }
+    cardBody.append(createProjectActions(project));
     projectCard.append(illustration, cardBody);
     return projectCard;
   }
