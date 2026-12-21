@@ -60,7 +60,7 @@
       title: 'Ebuy: multi-vendor marketplace',
       description:
         'A larger marketplace for Nigerian shops, built as separate services behind an API gateway, with buyer, seller and admin apps. Covers Paystack and pay-on-delivery, seller payouts, refunds and returns, reviews, notifications, recommendations and AI assistants for each role.',
-      tags: ['TypeScript', 'Next.js', 'Node.js', 'MongoDB', 'Redis', 'Docker', 'Microservices'],
+      tags: ['TypeScript', 'Next.js', 'Node.js', 'PostgreSQL', 'Redis', 'Kafka', 'Docker', 'Microservices'],
       categories: ['web', 'ai'],
       status: 'building',
       repoUrl: 'https://github.com/SikirullahO/e-commerce',
