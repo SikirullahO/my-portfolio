@@ -73,7 +73,7 @@
     {
       title: 'Responsive Personal Portfolio',
       description:
-        'This website: a fast, accessible portfolio presenting my interests, learning journey, skills and projects, built without frameworks.',
+        'This website: a fast, accessible portfolio with dark and light themes, project filters and a working contact form, built without frameworks.',
       tags: ['HTML', 'CSS', 'JavaScript'],
       categories: ['web'],
       status: 'completed',
