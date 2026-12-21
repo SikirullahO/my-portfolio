@@ -1220,6 +1220,25 @@ textarea {
   --pv-glow-2: var(--glow-1);
 }
 
+/* A real screenshot instead of an illustration: shows the top of the page. */
+.project-card__visual--shot {
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-surface-2);
+}
+
+.project-card__visual--shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transition: transform var(--dur) var(--ease);
+}
+
+.project-card:hover .project-card__visual--shot img {
+  transform: scale(1.02);
+}
+
 .project-card__visual svg {
   width: min(100%, 300px);
   height: auto;
@@ -1377,6 +1396,11 @@ textarea {
   color: var(--color-warning);
 }
 
+.status--building {
+  background-color: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
 .status--completed {
   background-color: var(--color-success-soft);
   color: var(--color-success);
@@ -1488,7 +1512,7 @@ textarea {
 /* On wide screens the timeline turns horizontal. */
 @media (min-width: 960px) {
   .timeline {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.25rem;
   }
 
