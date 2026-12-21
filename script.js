@@ -664,8 +664,10 @@
   /* =========================================================================
      9. CONTACT FORM
      Demo mode (default): validates input, sends nothing, and says so.
-     Live mode: set data-endpoint on the <form> to a form-service URL
-     (e.g. Formspree) and messages are POSTed there.
+     Live mode: set data-endpoint on the <form> to a form-service URL and
+     messages are POSTed there. For Web3Forms, use
+     data-endpoint="https://api.web3forms.com/submit" and put the access key
+     from your email in data-access-key (it is meant to be public).
      ========================================================================= */
 
   /** Each rule returns an error message, or '' when the value is valid. */
@@ -760,12 +762,19 @@
       }
 
       try {
+        const formData = new FormData(contactForm);
+        const accessKey = (contactForm.dataset.accessKey || '').trim();
+        if (accessKey) {
+          formData.append('access_key', accessKey);
+          formData.append('subject', 'New message from your portfolio');
+        }
         const serverResponse = await fetch(formEndpoint, {
           method: 'POST',
-          body: new FormData(contactForm),
+          body: formData,
           headers: { Accept: 'application/json' },
         });
-        if (!serverResponse.ok) {
+        const responseBody = await serverResponse.json().catch(() => ({}));
+        if (!serverResponse.ok || responseBody.success === false) {
           throw new Error(`Request failed with status ${serverResponse.status}`);
         }
 
