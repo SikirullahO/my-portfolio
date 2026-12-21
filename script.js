@@ -11,7 +11,6 @@
 
   const SOCIAL_LINKS = {
     github: 'https://github.com/SikirullahO',
-    linkedin: '',
     email: '',
   };
 
@@ -25,10 +24,26 @@
   const STATUS_LABELS = {
     planned: 'Planned',
     'in-progress': 'In Progress',
+    building: 'Currently building',
     completed: 'Completed',
   };
 
   const PROJECTS = [
+    {
+      title: 'ShopAgent: e-commerce with AI agents',
+      description:
+        'A deployed marketplace where a shopping agent finds products and proposes cart changes, and a business agent answers sellers from their real sales data. The agents never act alone: every change waits on an Approve button (human in the loop). Includes guardrails, per-user memory, daily token budgets, an audit log and Paystack checkout verified on the server. 80 tests run in CI.',
+      tags: ['TypeScript', 'Next.js', 'PostgreSQL', 'OpenAI API', 'AI Agents', 'Paystack'],
+      categories: ['ai', 'web'],
+      status: 'completed',
+      repoUrl: 'https://github.com/SikirullahO/e-commerce-agent',
+      demoUrl: 'https://e-commerce-agent-demo.vercel.app',
+      note: 'Demo accounts are shown on the sign-in page. Payments run in Paystack test mode.',
+      screenshot: {
+        src: 'images/shopagent.jpg',
+        alt: 'ShopAgent home page with the shopping agent proposing to add a skincare gift box to the cart, waiting for approval',
+      },
+    },
     {
       title: 'Grounded: Document Q&A with RAG',
       description:
@@ -42,26 +57,18 @@
       visual: 'document',
     },
     {
-      title: 'Website Knowledge Assistant',
+      title: 'Ebuy: multi-vendor marketplace',
       description:
-        'An assistant that answers questions using information retrieved from website pages and documentation, so replies point back to real content.',
-      tags: ['Python', 'FastAPI', 'JavaScript', 'LLM APIs'],
-      categories: ['ai', 'web'],
-      status: 'planned',
-      repoUrl: '',
+        'A larger marketplace for Nigerian shops, built as separate services behind an API gateway, with buyer, seller and admin apps. Covers Paystack and pay-on-delivery, seller payouts, refunds and returns, reviews, notifications, recommendations and AI assistants for each role.',
+      tags: ['TypeScript', 'Next.js', 'Node.js', 'MongoDB', 'Redis', 'Docker', 'Microservices'],
+      categories: ['web', 'ai'],
+      status: 'building',
+      repoUrl: 'https://github.com/SikirullahO/e-commerce',
       demoUrl: '',
-      visual: 'knowledge',
-    },
-    {
-      title: 'AI Workflow Agent',
-      description:
-        'An experiment in how an agent can use a small set of controlled tools to complete structured, multi-step tasks predictably.',
-      tags: ['Python', 'LLM APIs', 'Tool calling'],
-      categories: ['ai'],
-      status: 'planned',
-      repoUrl: '',
-      demoUrl: '',
-      visual: 'agent',
+      screenshot: {
+        src: 'images/ebuy.jpg',
+        alt: 'Ebuy home page: "Shop smarter, buy with confidence", with search, departments and secure Paystack payments',
+      },
     },
     {
       title: 'Responsive Personal Portfolio',
@@ -69,7 +76,7 @@
         'This website: a fast, accessible portfolio presenting my interests, learning journey, skills and projects, built without frameworks.',
       tags: ['HTML', 'CSS', 'JavaScript'],
       categories: ['web'],
-      status: 'in-progress',
+      status: 'completed',
       repoUrl: 'https://github.com/SikirullahO/my-portfolio',
       demoUrl: 'https://sikirullaho.github.io/my-portfolio/',
       visual: 'layout',
@@ -469,12 +476,26 @@
     const projectCard = createElementWith('article', 'project-card reveal');
     projectCard.dataset.categories = projectCategories.join(' ');
 
-    const illustration = createElementWith(
-      'div',
-      `project-card__visual project-card__visual--${illustrationName}`
-    );
-    illustration.setAttribute('aria-hidden', 'true');
-    illustration.innerHTML = PROJECT_ILLUSTRATIONS[illustrationName]; // static, author-defined SVG
+    let illustration;
+    if (project.screenshot) {
+      // A real screenshot of the project, linked to the live demo when there is one.
+      illustration = createElementWith('div', 'project-card__visual project-card__visual--shot');
+      const screenshotImage = document.createElement('img');
+      screenshotImage.src = project.screenshot.src;
+      screenshotImage.alt = project.screenshot.alt;
+      screenshotImage.width = 1200;
+      screenshotImage.height = 750;
+      screenshotImage.loading = 'lazy';
+      screenshotImage.decoding = 'async';
+      illustration.append(screenshotImage);
+    } else {
+      illustration = createElementWith(
+        'div',
+        `project-card__visual project-card__visual--${illustrationName}`
+      );
+      illustration.setAttribute('aria-hidden', 'true');
+      illustration.innerHTML = PROJECT_ILLUSTRATIONS[illustrationName]; // static, author-defined SVG
+    }
 
     const cardBody = createElementWith('div', 'project-card__body');
 
