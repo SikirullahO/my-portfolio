@@ -358,6 +358,7 @@
               <ul class="tag-list">
                 <li class="tag">Python</li>
                 <li class="tag">JavaScript</li>
+                <li class="tag">TypeScript</li>
                 <li class="tag">HTML5</li>
                 <li class="tag">CSS3</li>
               </ul>
@@ -394,6 +395,7 @@
                 <li class="tag">Node.js</li>
                 <li class="tag">Express.js</li>
                 <li class="tag">REST APIs</li>
+                <li class="tag">PostgreSQL</li>
               </ul>
             </article>
 
@@ -433,6 +435,8 @@
                 <li class="tag">Git</li>
                 <li class="tag">GitHub</li>
                 <li class="tag">Docker</li>
+                <li class="tag">GitHub Actions</li>
+                <li class="tag">Vercel</li>
                 <li class="tag tag--learning">
                   Kubernetes <span class="tag__badge">learning</span>
                 </li>
@@ -453,9 +457,9 @@
             </p>
             <h2 class="section-title" id="projects-title">Featured projects</h2>
             <p class="section-lead">
-              Projects I'm planning and building as I grow from web development
-              into AI engineering. Each card shows its honest status, and code
-              links appear once a repository is public.
+              Things I've built and shipped as I grow from web development into
+              AI engineering. Each card shows its honest status, with links to
+              the code and the live demo.
             </p>
           </header>
 
@@ -497,6 +501,14 @@
             <noscript>
               <ul class="noscript-list">
                 <li>
+                  <strong>ShopAgent: e-commerce with AI agents</strong>
+                  (Completed): a marketplace where AI agents propose changes
+                  that the user approves.
+                  <a href="https://e-commerce-agent-demo.vercel.app">Live demo</a>
+                  ·
+                  <a href="https://github.com/SikirullahO/e-commerce-agent">Code</a>
+                </li>
+                <li>
                   <strong>Grounded: Document Q&amp;A with RAG</strong>
                   (Completed): answers questions about uploaded documents with
                   cited passages.
@@ -505,15 +517,13 @@
                   <a href="https://github.com/SikirullahO/grounded-rag">Code</a>
                 </li>
                 <li>
-                  <strong>Website Knowledge Assistant</strong> (Planned):
-                  answers questions using content retrieved from website pages.
+                  <strong>Ebuy: multi-vendor marketplace</strong> (Currently
+                  building): microservices marketplace with buyer, seller and
+                  admin apps.
+                  <a href="https://github.com/SikirullahO/e-commerce">Code</a>
                 </li>
                 <li>
-                  <strong>AI Workflow Agent</strong> (Planned): an agent that
-                  uses controlled tools for multi-step tasks.
-                </li>
-                <li>
-                  <strong>Responsive Personal Portfolio</strong> (In Progress):
+                  <strong>Responsive Personal Portfolio</strong> (Completed):
                   this website.
                 </li>
               </ul>
@@ -589,6 +599,19 @@
                   Built, evaluated and deployed Grounded, a document Q&amp;A app
                   with cited answers, safety guardrails and a measured
                   evaluation.
+                </p>
+              </div>
+            </li>
+            <li class="timeline__item reveal">
+              <span class="timeline__marker" aria-hidden="true"></span>
+              <div class="timeline__card">
+                <p class="timeline__label"><time datetime="2026">2026</time></p>
+                <h3 class="timeline__title">Shipped AI agents with a human in the loop</h3>
+                <p class="timeline__text">
+                  Built and deployed ShopAgent, a marketplace whose agents
+                  propose changes for the user to approve, with guardrails,
+                  memory and budgets. Now building Ebuy, a larger multi-service
+                  marketplace.
                 </p>
               </div>
             </li>
@@ -758,54 +781,14 @@
                   <span class="visually-hidden"> (opens in a new tab)</span>
                 </a>
               </li>
-              <li>
-                <span
-                  class="contact-link contact-link--placeholder"
-                  data-social="linkedin"
-                >
-                  <span class="contact-link__icon" aria-hidden="true"
-                    ><svg
-                      class="icon icon--fill"
-                      viewBox="0 0 24 24"
-                      focusable="false"
-                    >
-                      <path
-                        d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"
-                      /></svg
-                  ></span>
-                  <span class="contact-link__text">
-                    <span class="contact-link__label">LinkedIn</span>
-                    <span class="contact-link__value" data-social-value
-                      >Profile link coming soon</span
-                    >
-                  </span>
-                </span>
-              </li>
-              <li>
-                <span
-                  class="contact-link contact-link--placeholder"
-                  data-social="email"
-                >
-                  <span class="contact-link__icon" aria-hidden="true"
-                    ><svg class="icon" viewBox="0 0 24 24" focusable="false">
-                      <rect x="3" y="5" width="18" height="14" rx="2" />
-                      <path d="m3 7 9 6 9-6" /></svg
-                  ></span>
-                  <span class="contact-link__text">
-                    <span class="contact-link__label">Email</span>
-                    <span class="contact-link__value" data-social-value
-                      >Email address coming soon</span
-                    >
-                  </span>
-                </span>
-              </li>
             </ul>
           </div>
 
           <form
             class="contact-form reveal"
             id="contact-form"
-            data-endpoint=""
+            data-endpoint="https://api.web3forms.com/submit"
+            data-access-key="687aff23-7f42-4246-9d23-bfa4a7bc96b9"
             novalidate
           >
             <p class="form-notice" id="form-notice">
@@ -914,15 +897,6 @@
               >GitHub<span class="visually-hidden">
                 (opens in a new tab)</span
               ></a
-            >
-          </li>
-          <li>
-            <span
-              class="footer__link footer__link--placeholder"
-              data-social="linkedin"
-              >LinkedIn<span class="visually-hidden" data-placeholder-note>
-                (link coming soon)</span
-              ></span
             >
           </li>
           <li><a class="footer__link" href="#home">Back to top ↑</a></li>
